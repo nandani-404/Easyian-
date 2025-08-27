@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses - Easyian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFDFF;
+            color: #1F2937;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 253, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #14B8A6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1F2937;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #14B8A6;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #14B8A6;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .login-btn {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            border: 1px solid #14B8A6;
+            color: #14B8A6;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .login-btn:hover {
+            background: #14B8A6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .signup-btn {
+            padding: 0.6rem 1.5rem;
+            background: #14B8A6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .signup-btn:hover {
+            background: #0F9488;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(20, 184, 166, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #1F2937 0%, #14B8A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6B7280;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-box:focus {
+            border-color: #14B8A6;
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #14B8A6;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .search-btn:hover {
+            background: #0F9488;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Section Styles */
+        .courses-section {
+            padding: 80px 0;
+            background: #F5F7FA;
+        }
+
+        .courses-section:nth-child(even) {
+            background: #FDFDFF;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1F2937;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .category-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .view-all-btn {
+            color: #14B8A6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .view-all-btn:hover {
+            color: #0F9488;
+            text-decoration: underline;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .course-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 2px solid #14B8A6;
+        }
+
+        .course-image {
+            height: 200px;
+            background: linear-gradient(135deg, #14B8A6, #0F9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .course-image i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #F97316;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1F2937;
+        }
+
+        .course-description {
+            color: #6B7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-instructor {
+            color: #14B8A6;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-stars {
+            color: #F59E0B;
+        }
+
+        .rating-number {
+            font-weight: 500;
+            color: #1F2937;
+        }
+
+        .student-count {
+            color: #6B7280;
+            font-size: 0.85rem;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1F2937;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #6B7280;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .course-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 2px solid #14B8A6;
+            color: #14B8A6;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .course-card:hover .course-btn {
+            background: #14B8A6;
+            color: white;
+        }
+
+        .difficulty-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #E0F2FE;
+            color: #0369A1;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .difficulty-tag.intermediate {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .difficulty-tag.advanced {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            background: #1F2937;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #14B8A6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.125rem;
+            color: #9CA3AF;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.125rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #14B8A6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Easyian</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">All Courses</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="login-btn">Login</a>
+                <a href="#" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Find Your Future. Start Learning Today.</h1>
+            <p>Explore hundreds of courses taught by industry experts to unlock your potential and advance your career.</p>
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Search for courses, skills, or topics...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Courses Section -->
+    <section class="courses-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Our Courses</h2>
+                <p class="section-subtitle">Master in-demand skills with high-quality courses designed for today's job market</p>
+            </div>
+
+            <!-- Popular Courses -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3 class="category-title">🔥 Popular Courses</h3>
+                    <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="course-grid" id="popular-courses">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="course-badge">Bestseller</span>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Digital Marketing Mastery</h4>
+                            <p class="course-description">Comprehensive training in SEO, SEM, social media marketing, and analytics</p>
+                            <p class="course-instructor">By Sarah Johnson</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.8</span>
+                                </div>
+                                <span class="student-count">2,547 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-old">₹999</span>
+                                    ₹599
+                                </div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-code"></i>
+                            <span class="course-badge">New</span>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Full Stack Development</h4>
+                            <p class="course-description">Master both front-end and back-end development with modern frameworks</p>
+                            <p class="course-instructor">By Michael Chen</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.9</span>
+                                </div>
+                                <span class="student-count">1,823 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹899</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Data Science & Analytics</h4>
+                            <p class="course-description">Learn Python, machine learning, and data visualization techniques</p>
+                            <p class="course-instructor">By Dr. Emily Rodriguez</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★☆</span>
+                                    <span class="rating-number">4.7</span>
+                                </div>
+                                <span class="student-count">3,156 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹1,299</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Mobile App Development</h4>
+                            <p class="course-description">Build native and cross-platform mobile applications</p>
+                            <p class="course-instructor">By Alex Thompson</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.8</span>
+                                </div>
+                                <span class="student-count">1,976 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹1,099</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programming & Development -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3 class="category-title">💻 Programming & Development</h3>
+                    <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="course-grid" id="programming-courses">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Python Programming Fundamentals</h4>
+                            <p class="course-description">Learn Python from scratch with hands-on projects and real-world applications</p>
+                            <p class="course-instructor">By James Wilson</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.9</span>
+                                </div>
+                                <span class="student-count">4,231 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹799</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fab fa-react"></i>
+                            <span class="course-badge">Popular</span>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">React.js Complete Guide</h4>
+                            <p class="course-description">Master React with hooks, context API, and modern development practices</p>
+                            <p class="course-instructor">By Lisa Park</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.8</span>
+                                </div>
+                                <span class="student-count">3,487 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹999</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Node.js Backend Development</h4>
+                            <p class="course-description">Build scalable server-side applications with Node.js and Express</p>
+                            <p class="course-instructor">By David Kumar</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★☆</span>
+                                    <span class="rating-number">4.6</span>
+                                </div>
+                                <span class="student-count">2,156 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹899</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Java Enterprise Development</h4>
+                            <p class="course-description">Advanced Java programming with Spring Boot and microservices</p>
+                            <p class="course-instructor">By Robert Singh</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.7</span>
+                                </div>
+                                <span class="student-count">1,843 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹1,199</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag advanced">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business & Marketing -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3 class="category-title">📈 Business & Marketing</h3>
+                    <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="course-grid" id="business-courses">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Social Media Marketing</h4>
+                            <p class="course-description">Create engaging content and grow your brand across all social platforms</p>
+                            <p class="course-instructor">By Amanda Miller</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.8</span>
+                                </div>
+                                <span class="student-count">2,934 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹699</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-chart-pie"></i>
+                            <span class="course-badge">Trending</span>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Business Analytics</h4>
+                            <p class="course-description">Make data-driven decisions with advanced analytics and reporting</p>
+                            <p class="course-instructor">By Kevin Zhang</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★☆</span>
+                                    <span class="rating-number">4.6</span>
+                                </div>
+                                <span class="student-count">1,567 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹999</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Project Management</h4>
+                            <p class="course-description">Learn Agile, Scrum, and traditional project management methodologies</p>
+                            <p class="course-instructor">By Patricia Davis</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.7</span>
+                                </div>
+                                <span class="student-count">2,098 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹799</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Financial Planning</h4>
+                            <p class="course-description">Master personal and business financial planning strategies</p>
+                            <p class="course-instructor">By Mark Johnson</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.9</span>
+                                </div>
+                                <span class="student-count">1,432 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹899</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design & Creative -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3 class="category-title">🎨 Design & Creative</h3>
+                    <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="course-grid" id="design-courses">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">UI/UX Design Mastery</h4>
+                            <p class="course-description">Learn the principles of user-centered design and create stunning interfaces</p>
+                            <p class="course-instructor">By Sophie Martinez</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.8</span>
+                                </div>
+                                <span class="student-count">3,245 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹1,099</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-camera"></i>
+                            <span class="course-badge">New</span>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Photography Fundamentals</h4>
+                            <p class="course-description">Master composition, lighting, and post-processing techniques</p>
+                            <p class="course-instructor">By Thomas Brown</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★☆</span>
+                                    <span class="rating-number">4.6</span>
+                                </div>
+                                <span class="student-count">1,876 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹799</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Video Editing Pro</h4>
+                            <p class="course-description">Create professional videos with advanced editing techniques</p>
+                            <p class="course-instructor">By Rachel Green</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.7</span>
+                                </div>
+                                <span class="student-count">2,134 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹999</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag intermediate">Intermediate</span>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <i class="fas fa-pen-nib"></i>
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">Graphic Design Essentials</h4>
+                            <p class="course-description">Master Adobe Creative Suite and design principles</p>
+                            <p class="course-instructor">By Oliver Stone</p>
+                            <div class="course-meta">
+                                <div class="course-rating">
+                                    <span class="rating-stars">★★★★★</span>
+                                    <span class="rating-number">4.8</span>
+                                </div>
+                                <span class="student-count">2,567 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <div class="course-price">₹899</div>
+                                <a href="#" class="course-btn">View Details</a>
+                            </div>
+                            <span class="difficulty-tag">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Students</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Expert Instructors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support Available</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const cards = entry.target.querySelectorAll('.course-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('animate');
+                            }, index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all course grids
+            document.querySelectorAll('.course-grid').forEach(grid => {
+                observer.observe(grid);
+            });
+
+            // Search functionality
+            const searchBox = document.querySelector('.search-box');
+            const searchBtn = document.querySelector('.search-btn');
+
+            searchBox.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+
+            searchBox.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+
+            searchBtn.addEventListener('click', function() {
+                const searchTerm = searchBox.value.trim();
+                if (searchTerm) {
+                    // Add loading animation
+                    this.innerHTML = '<div class="loading"></div>';
+                    
+                    // Simulate search delay
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-search"></i>';
+                        alert(`Searching for: ${searchTerm}`);
+                    }, 1000);
+                }
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.background = 'rgba(253, 253, 255, 0.98)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+                } else {
+                    navbar.style.background = 'rgba(253, 253, 255, 0.95)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+                }
+            });
+
+            // Course card interactions
+            document.querySelectorAll('.course-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Animate statistics on scroll
+            const statsObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumbers = entry.target.querySelectorAll('.stat-number');
+                        statNumbers.forEach(stat => {
+                            const finalNumber = stat.textContent;
+                            stat.textContent = '0';
+                            
+                            // Simple counter animation
+                            let current = 0;
+                            const increment = finalNumber.includes('K') ? 1000 : 
+                                            finalNumber.includes('%') ? 1 : 10;
+                            const target = parseInt(finalNumber.replace(/[^\d]/g, ''));
+                            
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    stat.textContent = finalNumber;
+                                    clearInterval(timer);
+                                } else {
+                                    stat.textContent = current + (finalNumber.includes('K') ? 'K+' : 
+                                                               finalNumber.includes('%') ? '%' : '+');
+                                }
+                            }, 50);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.querySelector('.stats-section');
+            if (statsSection) {
+                statsObserver.observe(statsSection);
+            }
+
+            // Enhanced button interactions
+            document.querySelectorAll('.course-btn, .login-btn, .signup-btn, .search-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // Ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        background: rgba(255, 255, 255, 0.3);
+                        border-radius: 50%;
+                        transform: scale(0);
+                        animation: ripple 0.6s ease-out;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // Add ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(2);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

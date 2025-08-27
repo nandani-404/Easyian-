@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - DesignMinds</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-bg: #FFFFFF;
+            --secondary-bg: #F8F9FA;
+            --text-primary: #111827;
+            --text-secondary: #6B7281;
+            --accent-blue: #2563EB;
+            --border-light: #E5E7EB;
+            --shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-strong: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--secondary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease-in-out;
+            background-color: transparent;
+        }
+
+        .header.scrolled {
+            background-color: var(--primary-bg);
+            box-shadow: var(--shadow-light);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-blue);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease-in-out;
+            box-shadow: var(--shadow-light);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-strong);
+            background-color: #1d4ed8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background-color: var(--primary-bg);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 0;
+            background-color: var(--secondary-bg);
+        }
+
+        .service-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .service-item.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .service-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .service-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .service-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .service-features li i {
+            color: var(--accent-blue);
+            margin-right: 0.75rem;
+        }
+
+        .service-image {
+            background-color: var(--primary-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease-in-out;
+            overflow: hidden;
+        }
+
+        .service-image:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .service-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background-color: var(--accent-blue);
+            padding: 4rem 0;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-banner h2 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .cta-banner .cta-button {
+            background-color: white;
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+        .cta-banner .cta-button:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Featured Work */
+        .featured-work {
+            padding: 4rem 0;
+            background-color: var(--primary-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--primary-bg);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        .project-card.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 4rem 0;
+            background-color: var(--secondary-bg);
+        }
+
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background-color: var(--primary-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        .accordion-item.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .accordion-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 200px;
+        }
+
+        .accordion-body {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-primary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: #9CA3AF;
+            font-size: 1.25rem;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-bg);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow-medium);
+                gap: 1rem;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .service-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .service-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .fade-in-up.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+          .gradient-word {
+   background: linear-gradient(90deg, #b76e79, #d4af37, #ffd700);
+
+
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+  }
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+.service-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+
+  .service-content {
+    flex: 1;
+  }
+
+  .service-image {
+    flex: 1;
+  }
+
+  .service-image img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .btn-container {
+    margin-top: 20px;
+    text-align: left; /* ensures button stays on left */
+  }
+
+  .learn-more-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .learn-more-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+    </style>
+</head>
+<body>
+     <!-- ========= 1. NAVBAR ========= -->
+    <nav class="sticky top-0 z-30 w-full bg-white/80 backdrop-blur-md glass flex justify-between items-center px-8 py-3">
+  
+      <!-- Left -->
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-indigo-500 transition-colors">Home</a>
+
+        <a href="#" class="hover:text-indigo-500 transition-colors">Courses</a>
+        <a href="#" class="hover:text-indigo-500 transition-colors">Our Blog</a>
+        <!-- Services Dropdown -->
+        <div class="relative group">
+          <button class="flex items-center hover:text-indigo-500 transition-colors">
+            Services
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 hidden group-hover:block bg-white shadow-lg rounded-lg py-2 w-40">
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">Software Dev</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">CRM Solution</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">HRMS Solution</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">API Services</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">AutoDialer</a>
+          </div>
+        </div>
+      </div>
+    
+      <!-- Center Logo -->
+      <div class="flex-shrink-0">
+        <a href="/">
+          <img src="/img/easyian.png" alt="easyian logo" class="h-10 w-auto">
+        </a>
+      </div>
+    
+      <!-- Right -->
+      <div class="flex items-center gap-5">
+        <a href="#" class="text-sm hover:text-indigo-500 transition-colors">Subscribe</a>
+        <a href="#" class="text-sm hover:text-indigo-500 transition-colors">About</a>
+        <a href="contact.html" 
+        class="bg-gray-900 text-white px-6 py-2 rounded-full shadow-lg font-semibold hover:scale-105 active:scale-95 transition-all">
+        Contact Us
+        </a>
+      </div>
+    
+    </nav>
+   <!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1 class="gradient-text">Our <span class="gradient-word">Services</span></h1>
+    <p class="subtitle">
+      Cutting-edge technology solutions designed to accelerate your growth.  
+      We craft scalable and transformative digital experiences that empower businesses to thrive.
+    </p>
+  </div>
+</section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+       <!-- Software Development -->
+<div class="service-item fade-in-up">
+  <div class="service-content">
+    
+
+    <h3>Software Development</h3>
+    <p>We build robust and scalable software solutions tailored to your unique business needs. From enterprise applications to custom tools, our development ensures efficiency, security, and growth.</p>
+    <ul class="service-features">
+      <li><i class="fas fa-check-circle"></i> Custom Applications</li>
+      <li><i class="fas fa-check-circle"></i> Scalable Architecture</li>
+      <li><i class="fas fa-check-circle"></i> Secure Development</li>
+      <li><i class="fas fa-check-circle"></i> End-to-End Support</li>
+    </ul>
+
+    <!-- Learn More Button (left aligned) -->
+    <div class="btn-container">
+      <a href="#software-development" class="learn-more-btn">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Keep Image on Right -->
+  <div class="service-image">
+    <img src="https://media.istockphoto.com/id/1413922045/vector/programming-at-home.jpg?s=612x612&w=0&k=20&c=_5UhZu0-etj-lWZorNUAkF_PEqXfHpuf44dCeWeCOvc=" alt="Software Development">
+  </div>
+</div>
+          <!-- CRM Solutions -->
+<div class="service-item fade-in-up">
+  <div class="service-content">
+   
+
+    <h3>CRM Solutions</h3>
+    <p>Enhance customer relationships and streamline business processes with our tailored CRM solutions. We help you centralize data, automate workflows, and improve sales performance.</p>
+    <ul class="service-features">
+      <li><i class="fas fa-check-circle"></i> Centralized Customer Data</li>
+      <li><i class="fas fa-check-circle"></i> Automated Workflows</li>
+      <li><i class="fas fa-check-circle"></i> Sales & Marketing Integration</li>
+      <li><i class="fas fa-check-circle"></i> Advanced Analytics & Reporting</li>
+    </ul>
+
+    <!-- Learn More Button -->
+    <div class="btn-container">
+      <a href="#crm-solutions" class="learn-more-btn">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Keep Image on Right -->
+  <div class="service-image">
+    <img src="https://media.sciencephoto.com/c0/55/40/76/c0554076-800px-wm.jpg" alt="CRM Solutions">
+  </div>
+</div>
+
+        <!-- HRMS Solutions -->
+<div class="service-item fade-in-up">
+  <div class="service-content">
+    
+
+    <h3>HRMS Solutions</h3>
+    <p>Streamline your human resource management with powerful HRMS solutions. From employee onboarding to payroll, we deliver tools that simplify HR operations and improve workforce efficiency.</p>
+    <ul class="service-features">
+      <li><i class="fas fa-check-circle"></i> Employee Management</li>
+      <li><i class="fas fa-check-circle"></i> Payroll & Attendance Tracking</li>
+      <li><i class="fas fa-check-circle"></i> Recruitment & Onboarding</li>
+      <li><i class="fas fa-check-circle"></i> Performance & Analytics</li>
+    </ul>
+
+    <!-- Learn More Button -->
+    <div class="btn-container">
+      <a href="#hrms-solutions" class="learn-more-btn">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Keep Image -->
+  <div class="service-image">
+    <img src="https://www.datocms-assets.com/40521/1614850600-hrms-6.png" alt="HRMS Solutions">
+  </div>
+</div>
+
+
+
+            <!-- API Services -->
+<div class="service-item fade-in-up">
+  <div class="service-content">
+   
+    <h3>API Services</h3>
+    <p>We design and integrate secure, scalable, and high-performance APIs that power your digital ecosystem. Whether it's REST, GraphQL, or third-party integrations, we ensure seamless connectivity across your platforms.</p>
+    <ul class="service-features">
+      <li><i class="fas fa-check-circle"></i> Custom API Development</li>
+      <li><i class="fas fa-check-circle"></i> Third-Party API Integration</li>
+      <li><i class="fas fa-check-circle"></i> Secure Authentication & Access</li>
+      <li><i class="fas fa-check-circle"></i> High Performance & Scalability</li>
+    </ul>
+
+    <!-- Learn More Button -->
+    <div class="btn-container">
+      <a href="#api-services" class="learn-more-btn">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Keep Image -->
+  <div class="service-image">
+    <img src="https://5.imimg.com/data5/SELLER/Default/2024/2/389820123/OI/CE/RA/18919000/api-development-service.jpg" alt="API Services">
+  </div>
+</div>
+
+
+            <!-- Auto Dialer -->
+<div class="service-item fade-in-up">
+  <div class="service-content">
+    
+    <h3>Auto Dialer</h3>
+    <p>Boost productivity with our intelligent Auto Dialer system. Automate outbound calling, reduce idle time, and connect agents with prospects faster for improved customer engagement and sales efficiency.</p>
+    <ul class="service-features">
+      <li><i class="fas fa-check-circle"></i> Predictive Dialing</li>
+      <li><i class="fas fa-check-circle"></i> Call Recording & Monitoring</li>
+      <li><i class="fas fa-check-circle"></i> CRM Integration</li>
+      <li><i class="fas fa-check-circle"></i> Real-Time Analytics</li>
+    </ul>
+
+    <!-- Learn More Button -->
+    <div class="btn-container">
+      <a href="#autodialer" class="learn-more-btn">Learn More</a>
+    </div>
+  </div>
+
+  <!-- Keep Image -->
+  <div class="service-image">
+    <img src="https://callcenterstudio.com/wp-content/uploads/2023/03/Auto-Dialer-vs-Predictive-Dialer-Contact-Center.jpg" alt="Auto Dialer">
+  </div>
+</div>
+
+
+  <!-- CTA Banner -->
+<section class="cta-banner" style="background: linear-gradient(135deg, #1e3a8a, #9333ea); padding: 80px 20px; position: relative; text-align: center; color: white; overflow: hidden; border-radius: 16px; margin: 60px 0; margin-top: 60px;">
+  
+  <!-- Decorative Overlay -->
+  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://www.transparenttextures.com/patterns/cubes.png'); opacity: 0.05;"></div>
+  
+  <div class="container relative z-10">
+    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px;">
+      🚀 Let's Build the Future Together
+    </h2>
+    <p style="font-size: 1.1rem; max-width: 650px; margin: 0 auto 30px;">
+      Transform your ideas into powerful solutions. Partner with us to create digital experiences that drive results.
+    </p>
+    <a href="#contact" class="cta-button" style="background: linear-gradient(135deg, #facc15, #f59e0b); padding: 14px 36px; border-radius: 50px; font-weight: 600; font-size: 1.1rem; color: #111; text-decoration: none; box-shadow: 0px 4px 12px rgba(0,0,0,0.2); transition: all 0.3s ease-in-out;">
+      Start Your Project
+    </a>
+  </div>
+</section>
+
+    <!-- Featured Work -->
+    <section class="featured-work" id="work">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Our Featured Work</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Project 1">
+                </div>
+                <div class="project-card fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Project 2">
+                </div>
+                <div class="project-card fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Project 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Frequently Asked Questions</h2>
+            <div class="accordion">
+                <div class="accordion-item fade-in-up">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>How long does a typical project take?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Project timelines vary depending on scope and complexity. A typical website project takes 4-8 weeks, while branding projects usually take 2-4 weeks. We'll provide a detailed timeline during our initial consultation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item fade-in-up">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Do you provide ongoing support after project completion?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Yes, we offer various support and maintenance packages to keep your website updated, secure, and performing optimally. We also provide training to help you manage your content independently.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item fade-in-up">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>What's your design process like?</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Our process includes discovery, research, wireframing, design, development, testing, and launch. We involve you at every step to ensure the final product exceeds your expectations and achieves your business goals.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- ========= 11. FOOTER ========= -->
+<footer class="bg-gray-900 text-gray-200 pt-12">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-16 mb-12">
+
+    <!-- Brand Info -->
+<div>
+  <img src="https://easyian.in/static/img/easyian-logo.png" alt="easyian logo" class="h-12 mb-3">
+  <p class="mt-2 text-sm text-gray-400">
+    Transforming businesses through cutting-edge technology solutions.
+  </p>
+  <div class="flex gap-4 mt-4">
+    <!-- LinkedIn -->
+    <a href="#" aria-label="LinkedIn" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.8 2.6 4.8 6V24h-4v-7.9c0-1.9 0-4.3-2.6-4.3-2.6 0-3 2-3 4.2V24h-4V8z"/>
+      </svg>
+    </a>
+    <!-- Twitter / X -->
+    <a href="#" aria-label="Twitter" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0022.4.36a9.09 9.09 0 01-2.88 1.1A4.52 4.52 0 0016.5 0c-2.5 0-4.5 2.28-4.5 5.08 0 .4.04.8.13 1.17C7.7 5.98 4.1 3.97 1.67.9a5.27 5.27 0 00-.61 2.55c0 1.75.85 3.3 2.15 4.21a4.35 4.35 0 01-2.04-.6v.06c0 2.45 1.64 4.5 3.82 4.96a4.52 4.52 0 01-2.02.08c.57 1.87 2.22 3.23 4.18 3.27A9.05 9.05 0 010 19.54a12.79 12.79 0 006.92 2.1c8.3 0 12.85-7.42 12.85-13.86 0-.21 0-.42-.02-.63A9.54 9.54 0 0023 3z"/>
+      </svg>
+    </a>
+    <!-- Instagram -->
+    <a href="#" aria-label="Instagram" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M7.75 2h8.5A5.76 5.76 0 0122 7.75v8.5A5.76 5.76 0 0116.25 22h-8.5A5.76 5.76 0 012 16.25v-8.5A5.76 5.76 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-3a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/>
+      </svg>
+    </a>
+    <!-- GitHub -->
+    <a href="#" aria-label="GitHub" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 0a12 12 0 00-3.79 23.39c.6.1.82-.26.82-.58v-2.16c-3.34.73-4.04-1.64-4.04-1.64-.55-1.41-1.34-1.78-1.34-1.78-1.1-.77.09-.75.09-.75 1.22.09 1.87 1.3 1.87 1.3 1.08 1.91 2.84 1.36 3.54 1.04.11-.8.42-1.35.76-1.66-2.67-.3-5.47-1.36-5.47-6.05 0-1.34.47-2.44 1.25-3.3-.13-.3-.54-1.52.12-3.16 0 0 1-.33 3.3 1.25a11.5 11.5 0 016 0c2.3-1.58 3.3-1.25 3.3-1.25.66 1.64.25 2.86.12 3.16.78.86 1.25 1.96 1.25 3.3 0 4.71-2.81 5.74-5.49 6.04.43.37.81 1.1.81 2.22v3.29c0 .32.22.68.82.57A12 12 0 0012 0z"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+
+    <!-- Services -->
+    <div>
+      <h4 class="font-bold mb-2">Services</h4>
+      <ul class="text-sm space-y-2">
+        <li><a href="#" class="hover:text-indigo-300">Software Development</a></li>
+        <li><a href="#" class="hover:text-indigo-300">CRM Solutions</a></li>
+        <li><a href="#" class="hover:text-indigo-300">HRMS</a></li>
+        <li><a href="#" class="hover:text-indigo-300">API Integration</a></li>
+      </ul>
+    </div>
+
+    <!-- Courses -->
+    <div>
+      <h4 class="font-bold mb-2">Courses</h4>
+      <ul class="text-sm space-y-2">
+        <li><a href="#" class="hover:text-indigo-300">Digital Marketing</a></li>
+        <li><a href="#" class="hover:text-indigo-300">Full Stack Development</a></li>
+        <li><a href="#" class="hover:text-indigo-300">UI/UX Design</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-bold mb-2">Contact</h4>
+      <ul class="text-sm space-y-2">
+        <li><a href="mailto:business@easyian.com" class="hover:text-indigo-300">business@easyian.com</a></li>
+        <li><a href="tel:+919625050463" class="hover:text-indigo-300">+91 9625050463</a></li>
+        <li class="text-gray-400">B block 46, Sector 63<br>Noida, 201301</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-gray-700 py-4 text-center text-xs text-gray-400">
+    © 2025 easyian. All rights reserved.
+  </div>
+</footer>    
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-toggle').addEventListener('click', function() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.fade-in-up, .service-item, .project-card, .accordion-item');
+            
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('reveal');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Call once on load
+
+        // Accordion functionality
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all accordion items
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add stagger delay to reveal animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach((el, index) => {
+                el.style.transitionDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Get In Touch Today</title>
+    <meta name="description" content="Contact us for any inquiries. Call 773-365-1240, visit us at 1425 N McLean Blvd, Elgin, IL, or use our contact form.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📧</text></svg>">
+    <!-- ✅ Add Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary-color: #D92B2B;
+            --primary-dark: #B22323;
+            --primary-light: rgba(217, 43, 43, 0.1);
+            --secondary-color: #333;
+            --text-light: #666;
+            --text-muted: #999;
+            --background: #FDFDFD;
+            --card-background: #F9F9F9;
+            --border-color: #EAEAEA;
+            --border-light: #DDDDDD;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --shadow-heavy: 0 12px 32px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 8px;
+            --border-radius-small: 4px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            background: linear-gradient(135deg, #FDFDFD 0%, #F8F9FA 100%);
+            overflow-x: hidden;
+        }
+
+        /* Loading Spinner */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-light);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: 500;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success-color);
+        }
+
+        .notification.error {
+            background: var(--primary-color);
+        }
+
+        .notification.warning {
+            background: var(--warning-color);
+            color: var(--secondary-color);
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-medium);
+            transform: translateY(100px);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Header Section with Enhanced Styling */
+        .header-section {
+            text-align: center;
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(217, 43, 43, 0.03) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .main-heading {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subheading {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Breadcrumb Navigation */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Social Media Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-bottom: 80px;
+        }
+
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.67fr;
+            gap: 3rem;
+        }
+
+        /* Enhanced Card Styles */
+        .card {
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+            border-color: var(--primary-light);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-heading {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            letter-spacing: 1.2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-heading::before {
+            content: '';
+            width: 30px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Enhanced Form Styles */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            letter-spacing: 0.6px;
+            position: relative;
+        }
+
+        .form-group label::after {
+            content: '*';
+            color: var(--primary-color);
+            margin-left: 4px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: var(--border-radius-small);
+            padding: 14px 18px;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            transition: var(--transition);
+            font-family: inherit;
+            position: relative;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+            font-family: inherit;
+        }
+
+        /* Character Counter */
+        .char-counter {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        /* File Upload Styling */
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            opacity: 0;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border: 2px dashed var(--border-light);
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .file-label:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        .file-list {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: var(--primary-light);
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+        }
+
+        .file-remove {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .file-remove:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Enhanced Error Messages */
+        .error-message {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .error-message::before {
+            content: '⚠';
+            font-size: 1rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            color: var(--success-color);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success-message::before {
+            content: '✓';
+            font-size: 1rem;
+        }
+
+        /* Enhanced Submit Button */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-small);
+            padding: 16px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-medium);
+            align-self: flex-start;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #8B1E1E);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px) scale(0.98);
+            box-shadow: var(--shadow-light);
+        }
+
+        .submit-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Button Loading State */
+        .btn-loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Enhanced Right Column */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        /* Contact Information Enhancement */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 15px;
+            border-radius: var(--border-radius-small);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background: white;
+            transform: translateX(8px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .icon {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            width: 22px;
+            margin-top: 3px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .contact-value {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .contact-value:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        /* Business Hours Enhancement */
+        .business-hours {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: var(--border-radius-small);
+            border-left: 4px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .hours-item:hover {
+            border-left-color: var(--primary-color);
+            transform: translateX(5px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .hours-item.today {
+            border-left-color: var(--success-color);
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .day-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .hours-value {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .hours-status {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .hours-status.open {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+        }
+
+        .hours-status.closed {
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 50px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-light);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .faq-answer.open {
+            padding: 0 20px 20px;
+            max-height: 200px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Enhanced Map Section */
+        .map-section {
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .map-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .map-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .map-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .map-wrapper {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #E5E5E5, #F0F0F0);
+            position: relative;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            max-width: 300px;
+            z-index: 10;
+        }
+
+        .map-overlay h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .map-overlay p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .directions-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius-small);
+            margin-top: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .directions-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            margin: 60px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .testimonial-content {
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--secondary-color);
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .rating {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .star {
+            color: #ffc107;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-container {
+                max-width: 960px;
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .two-column-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .main-heading {
+                font-size: 2.5rem;
+            }
+            
+            .card {
+                padding: 35px;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-section {
+                padding: 60px 0 40px;
+            }
+            
+            .main-heading {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+            
+            .subheading {
+                font-size: 1.1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 30px;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+
+            .social-links {
+                gap: 15px;
+            }
+
+            .social-link {
+                width: 40px;
+                height: 40px;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 0 20px;
+            }
+            
+            .header-section {
+                padding: 40px 0 30px;
+            }
+            
+            .main-heading {
+                font-size: 1.9rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .submit-btn {
+                width: 100%;
+                justify-self: stretch;
+                align-self: stretch;
+            }
+            
+            .two-column-grid {
+                gap: 2rem;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .notification {
+                right: 10px;
+                left: 10px;
+                transform: translateX(0) translateY(-100px);
+            }
+
+            .notification.show {
+                transform: translateX(0) translateY(0);
+            }
+
+            .map-overlay {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 20px;
+                max-width: none;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #1a1a1a;
+                --card-background: #2d2d2d;
+                --secondary-color: #ffffff;
+                --text-light: #cccccc;
+                --text-muted: #999999;
+                --border-color: #404040;
+                --border-light: #555555;
+            }
+
+            body {
+                background: var(--background);
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                background: var(--card-background);
+                color: var(--secondary-color);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .back-to-top,
+            .loading-overlay,
+            .notification,
+            .social-links,
+            .map-section {
+                display: none !important;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .main-container {
+                max-width: none;
+                padding: 0;
+            }
+        }
+
+        /* High Contrast Mode */
+        @media (prefers-contrast: high) {
+            .card {
+                border: 2px solid var(--secondary-color);
+            }
+
+            .submit-btn {
+                border: 2px solid var(--secondary-color);
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========= 1. NAVBAR ========= -->
+    <nav class="sticky top-0 z-30 w-full bg-white/80 backdrop-blur-md glass flex justify-between items-center px-8 py-3">
+  
+      <!-- Left -->
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-indigo-500 transition-colors">Home</a>
+
+        <a href="#" class="hover:text-indigo-500 transition-colors">Courses</a>
+        <a href="#" class="hover:text-indigo-500 transition-colors">Our Blog</a>
+        <!-- Services Dropdown -->
+        <div class="relative group">
+          <button class="flex items-center hover:text-indigo-500 transition-colors">
+            Services
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 hidden group-hover:block bg-white shadow-lg rounded-lg py-2 w-40">
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">Software Dev</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">CRM Solution</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">HRMS Solution</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">API Services</a>
+            <a class="block px-4 py-2 hover:bg-indigo-50" href="#">AutoDialer</a>
+          </div>
+        </div>
+      </div>
+    
+      <!-- Center Logo -->
+      <div class="flex-shrink-0">
+        <a href="/">
+          <img src="/img/easyian.png" alt="easyian logo" class="h-10 w-auto">
+        </a>
+      </div>
+    
+      <!-- Right -->
+      <div class="flex items-center gap-5">
+        <a href="#" class="text-sm hover:text-indigo-500 transition-colors">Subscribe</a>
+        <a href="#" class="text-sm hover:text-indigo-500 transition-colors">About</a>
+        <a href="contact.html" 
+        class="bg-gray-900 text-white px-6 py-2 rounded-full shadow-lg font-semibold hover:scale-105 active:scale-95 transition-all">
+        Contact Us
+        </a>
+      </div>
+    
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header-section">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="#home">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Contact Us</span>
+            </nav>
+
+            <h1 class="main-heading">CONTACT US</h1>
+            <p class="subheading">Ready to transform your business with cutting-edge technology? Get in touch with our team of experts.</p>
+            
+            <!-- Social Media Links -->
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                
+            </div>
+        </header>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stat-item">
+                <span class="stat-number" data-target="1000">0</span>
+                <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="24">0</span>
+                <span class="stat-label">Hours Response Time</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="99">0</span>
+                <span class="stat-label">% Success Rate</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="8">0</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+        </section>
+    </div>
+        <!-- Main Content Section -->
+        <main class="main-content">
+            <div class="two-column-grid">
+                <!-- Left Column: Contact Form -->
+                <div class="left-column ml-8">
+                    <div class="form-card card">
+                        <h2 class="card-heading">
+                            <i class="fas fa-paper-plane"></i>
+                            GET IN TOUCH
+                        </h2>
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">FULL NAME</label>
+                                    <input type="text" id="name" name="name" placeholder="Enter your full name" required minlength="2" maxlength="50">
+                                    <span class="error-message" id="nameError"></span>
+                                    <span class="success-message" id="nameSuccess"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">PHONE NUMBER</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" required>
+                                    <span class="error-message" id="phoneError"></span>
+                                    <span class="success-message" id="phoneSuccess"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">EMAIL ADDRESS</label>
+                                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                                    <span class="error-message" id="emailError"></span>
+                                    <span class="success-message" id="emailSuccess"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">SUBJECT</label>
+                                    <select id="subject" name="subject" required>
+                                        <option value="">Choose a subject</option>
+                                        <option value="general">Digital Marketing Course</option>
+                                        <option value="support">Full Stack Development Course</option>
+                                        <option value="sales">Software Development Course</option>
+                                        <option value="feedback">CRM Solution</option>
+                                        <option value="complaint">HRMS Solution</option>
+                                        <option value="other">VOIP Service</option>
+                                        <option value="complaint">API Development</option>
+                                        <option value="other">AutoDialer Service</option>
+                                        <option value="complaint">Website Development</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <span class="error-message" id="subjectError"></span>
+                                    <span class="success-message" id="subjectSuccess"></span>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="message">YOUR MESSAGE</label>
+                                <textarea id="message" name="message" rows="6" placeholder="Please describe your inquiry in detail..." required minlength="10" maxlength="1000"></textarea>
+                                <span class="char-counter" id="charCounter">0/1000</span>
+                                <span class="error-message" id="messageError"></span>
+                                <span class="success-message" id="messageSuccess"></span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>ATTACHMENTS (OPTIONAL)</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="attachments" name="attachments" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="file-input">
+                                    <label for="attachments" class="file-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Click to upload files or drag and drop</span>
+                                    </label>
+                                </div>
+                                <div class="file-list" id="fileList"></div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>
+                                    <input type="checkbox" id="privacy" name="privacy" required>
+                                    I agree to the <a href="#" style="color: var(--primary-color);">Privacy Policy</a> and <a href="#" style="color: var(--primary-color);">Terms of Service</a>
+                                </label>
+                                <span class="error-message" id="privacyError"></span>
+                            </div>
+                            <button type="submit" class="submit-btn" id="submitBtn">
+                                <span class="btn-text">SEND MESSAGE</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Information Cards -->
+                <div class="right-column mr-10">
+                    <!-- Contact Information Card -->
+                    <div class="info-card card">
+                        <h2 class="card-heading">
+                            <i class="fas fa-address-book"></i>
+                            CONTACT INFORMATION
+                        </h2>
+                        <div class="contact-info">
+                            <div class="contact-item" onclick="copyToClipboard('773-365-1240')">
+                                <i class="fas fa-phone icon"></i>
+                                <div class="contact-details">
+                                    <span class="contact-label">Call Us</span>
+                                    <a href="tel:9625050463" class="contact-value">+91 9625050463</a>
+                                     <a href="tel:7048997647" class="contact-value">+91 7048997647</a>
+                                </div>
+                            </div>
+                            <div class="contact-item" onclick="copyToClipboard('Easyian Outsourcing Pvt. Ltd, Noida')">
+                                <i class="fas fa-map-marker-alt icon"></i>
+                                <div class="contact-details">
+                                    <span class="contact-label">Office Location</span>
+                                    <span class="contact-value">B Block B 49, 3rd Floor, Sector 64 Noida</span>
+                                </div>
+                            </div>
+                            <div class="contact-item" onclick="copyToClipboard('businessname@email.com')">
+                                <i class="fas fa-envelope icon"></i>
+                                <div class="contact-details">
+                                    <span class="contact-label">EMAIL</span>
+                                    <a href="mailto:Business@easyian.com" class="contact-value">Business@easyian.com</a>
+                                    <a href="mailto:support@easyian.com" class="contact-value">support@easyian.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-globe icon"></i>
+                                <div class="contact-details">
+                                    <span class="contact-label">WEBSITE</span>
+                                    <a href="https://easyian.in/" class="contact-value" target="_blank">www.easyian.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours Card -->
+                    <div class="hours-card card mr-8">
+                        <h2 class="card-heading">
+                            <i class="fas fa-clock"></i>
+                            BUSINESS HOURS
+                        </h2>
+                        <div class="business-hours" id="businessHours">
+                            <div class="hours-item" data-day="monday">
+                                <div>
+                                    <span class="day-label">MONDAY - FRIDAY</span>
+                                </div>
+                                <div>
+                                    <span class="hours-value">9:00 AM - 8:00 PM</span>
+                                    <span class="hours-status" id="weekdayStatus">OPEN</span>
+                                </div>
+                            </div>
+                            <div class="hours-item" data-day="saturday">
+                                <div>
+                                    <span class="day-label">SATURDAY</span>
+                                </div>
+                                <div>
+                                    <span class="hours-value">9:00 AM - 4:00 PM</span>
+                                    <span class="hours-status" id="saturdayStatus">OPEN</span>
+                                </div>
+                            </div>
+                           <div class="hours-item" data-day="sunday">
+                                <div>
+                                    <span class="day-label">SUNDAY</span>
+                                </div>
+                                <div>
+                                    
+                                    <span class="hours-status" id="sundayStatus">Close</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact Card -->
+                    <div class="emergency-card card mr-8">
+                        <h2 class="card-heading">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            EMERGENCY CONTACT
+                        </h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-phone-alt icon"></i>
+                                <div class="contact-details">
+                                    <span class="contact-label">24/7 HOTLINE</span>
+                                    <a href="tel:9625050463" class="contact-value">+91 9625050463</a>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 15px; line-height: 1.6;">
+                                For urgent matters outside business hours, please call our emergency hotline. We respond within 2 hours.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- Map Section -->
+<section class="map-section">
+    <div class="map-header">
+        <h2 class="map-title">FIND US</h2>
+        <p class="map-description">Visit our office for in-person consultations or meetings</p>
+    </div>
+    <div class="map-wrapper">
+        <div id="map" class="map-container">
+            <!-- Google Map Embed -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14013.79374114783!2d77.354!3d28.5355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cef5c3e9b4d63%3A0x2e7d3a97e2f8c26a!2sNoida%2C%20Uttar%20Pradesh%2C%20India!5e0!3m2!1sen!2sin!4v1692880000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="400" 
+                style="border:0; border-radius: 12px;" 
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+            <!-- Overlay -->
+            <div class="map-overlay">
+                <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+                <p>
+                    <strong>Easyian Outsourcing Pvt. Ltd</strong><br>
+                    Noida, Uttar Pradesh<br>
+                    India
+                </p>
+                <p>
+                    <i class="fas fa-parking"></i> Free parking available<br>
+                    <i class="fas fa-wheelchair"></i> Wheelchair accessible<br>
+                    <i class="fas fa-wifi"></i> Free WiFi
+                </p>
+                <button class="directions-btn" onclick="openDirections()">
+                    <i class="fas fa-route"></i> Get Directions
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- FAQ Section -->
+<section class="faq-section" style="display: flex; flex-direction: column; align-items: center; padding: 50px 15px; background: #f9fafb;">
+    <div class="faq-container" style="max-width: 950px; width: 100%; display: flex; flex-direction: column; gap: 15px;">
+
+        <h2 class="card-heading" style="text-align: center; font-size: 1.6rem; margin-bottom: 30px; color: #333;">
+            <i class="fas fa-question-circle" style="color: #007bff; margin-right: 6px;"></i>
+            FREQUENTLY ASKED QUESTIONS
+        </h2>
+
+        <!-- FAQ Item -->
+        <div class="faq-item" style="display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+            <div>
+                <div class="faq-question" style="font-weight: 600; font-size: 1rem; color: #222; margin-bottom: 4px;">
+                   What services do you offer?
+                </div>
+                <div class="faq-answer" style="color: #555; font-size: 0.9rem; max-width: 750px; line-height: 1.4;">
+                    We offer a wide range of technology services including Software Development, CRM Solutions, HRMS, VOIP Services, API Development, Autodialer Solutions, and Website Development.
+                </div>
+            </div>
+            <i class="fas fa-chevron-right faq-icon" style="font-size: 1rem; color: #888; margin-left: 12px;"></i>
+        </div>
+
+        <!-- FAQ Item -->
+        <div class="faq-item" style="display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+            <div>
+                <div class="faq-question" style="font-weight: 600; font-size: 1rem; color: #222; margin-bottom: 4px;">
+                   What courses do you provide?
+                </div>
+                <div class="faq-answer" style="color: #555; font-size: 0.9rem; max-width: 750px; line-height: 1.4;">
+                    We offer comprehensive courses in Digital Marketing, Full Stack Development, and other tech-related fields designed to help you build the skills needed in today's job market.
+                </div>
+            </div>
+            <i class="fas fa-chevron-right faq-icon" style="font-size: 1rem; color: #888; margin-left: 12px;"></i>
+        </div>
+
+        <!-- FAQ Item -->
+        <div class="faq-item" style="display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+            <div>
+                <div class="faq-question" style="font-weight: 600; font-size: 1rem; color: #222; margin-bottom: 4px;">
+                   Do you offer support after project completion?
+                </div>
+                <div class="faq-answer" style="color: #555; font-size: 0.9rem; max-width: 750px; line-height: 1.4;">
+                    Yes, we provide ongoing maintenance and support services for all our solutions. We offer various support packages tailored to your specific needs and budget.
+                </div>
+            </div>
+            <i class="fas fa-chevron-right faq-icon" style="font-size: 1rem; color: #888; margin-left: 12px;"></i>
+        </div>
+<!-- FAQ Item -->
+        <div class="faq-item" style="display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+            <div>
+                <div class="faq-question" style="font-weight: 600; font-size: 1rem; color: #222; margin-bottom: 4px;">
+                   How long does a typical project take?
+                </div>
+                <div class="faq-answer" style="color: #555; font-size: 0.9rem; max-width: 750px; line-height: 1.4;">
+                   Project timelines vary depending on complexity and requirements. A simple website might take 2-4 weeks, while more complex software solutions can take 2-6 months. We'll provide a detailed timeline during consultation.
+                </div>
+            </div>
+            <i class="fas fa-chevron-right faq-icon" style="font-size: 1rem; color: #888; margin-left: 12px;"></i>
+        </div>
+    </div>
+</section>
+
+
+<!-- Testimonials Section -->
+<section class="testimonials-section" style="padding: 60px 20px; background: #f9fafb; display: flex; flex-direction: column; align-items: center;">
+    
+    <h2 class="card-heading" style="text-align: center; font-size: 1.8rem; margin-bottom: 40px; color: #333;">
+        <i class="fas fa-heart" style="color: #e63946; margin-right: 8px;"></i>
+        WHAT OUR CUSTOMERS SAY
+    </h2>
+
+    <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; max-width: 1100px;">
+        
+        <!-- Testimonial Card -->
+        <div class="testimonial-card" style="background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="testimonial-content" style="font-size: 0.95rem; color: #555; margin-bottom: 15px; line-height: 1.5;">
+                Excellent customer service! They responded quickly to my inquiry and provided exactly the information I needed. Highly recommended.
+            </div>
+            <div class="testimonial-author" style="display: flex; align-items: center; gap: 12px;">
+                <div class="author-avatar" style="background: #007bff; color: #fff; font-weight: bold; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                    JS
+                </div>
+                <div class="author-info">
+                    <h4 style="margin: 0; font-size: 1rem; color: #222;">John Smith</h4>
+                    <p style="margin: 2px 0 6px; font-size: 0.85rem; color: #777;">Business Owner</p>
+                    <div class="rating" style="color: #FFD700; font-size: 0.9rem;">★★★★★</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonial Card -->
+        <div class="testimonial-card" style="background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="testimonial-content" style="font-size: 0.95rem; color: #555; margin-bottom: 15px; line-height: 1.5;">
+                Professional and friendly staff. The contact form is easy to use and I received a detailed response the same day.
+            </div>
+            <div class="testimonial-author" style="display: flex; align-items: center; gap: 12px;">
+                <div class="author-avatar" style="background: #e63946; color: #fff; font-weight: bold; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                    MJ
+                </div>
+                <div class="author-info">
+                    <h4 style="margin: 0; font-size: 1rem; color: #222;">Maria Johnson</h4>
+                    <p style="margin: 2px 0 6px; font-size: 0.85rem; color: #777;">Marketing Director</p>
+                    <div class="rating" style="color: #FFD700; font-size: 0.9rem;">★★★★★</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonial Card -->
+        <div class="testimonial-card" style="background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="testimonial-content" style="font-size: 0.95rem; color: #555; margin-bottom: 15px; line-height: 1.5;">
+                Great location and convenient hours. The team went above and beyond to help solve my problem.
+            </div>
+            <div class="testimonial-author" style="display: flex; align-items: center; gap: 12px;">
+                <div class="author-avatar" style="background: #2a9d8f; color: #fff; font-weight: bold; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                    RW
+                </div>
+                <div class="author-info">
+                    <h4 style="margin: 0; font-size: 1rem; color: #222;">Robert Wilson</h4>
+                    <p style="margin: 2px 0 6px; font-size: 0.85rem; color: #777;">Consultant</p>
+                    <div class="rating" style="color: #FFD700; font-size: 0.9rem;">★★★★★</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+   <!-- ========= 11. FOOTER ========= -->
+<footer class="bg-gray-900 text-gray-200 pt-12">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-16 mb-12">
+
+    <!-- Brand Info -->
+<div>
+  <img src="https://easyian.in/static/img/easyian-logo.png" alt="easyian logo" class="h-12 mb-3">
+  <p class="mt-2 text-sm text-gray-400">
+    Transforming businesses through cutting-edge technology solutions.
+  </p>
+  <div class="flex gap-4 mt-4">
+    <!-- LinkedIn -->
+    <a href="#" aria-label="LinkedIn" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.8 2.6 4.8 6V24h-4v-7.9c0-1.9 0-4.3-2.6-4.3-2.6 0-3 2-3 4.2V24h-4V8z"/>
+      </svg>
+    </a>
+    <!-- Twitter / X -->
+    <a href="#" aria-label="Twitter" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0022.4.36a9.09 9.09 0 01-2.88 1.1A4.52 4.52 0 0016.5 0c-2.5 0-4.5 2.28-4.5 5.08 0 .4.04.8.13 1.17C7.7 5.98 4.1 3.97 1.67.9a5.27 5.27 0 00-.61 2.55c0 1.75.85 3.3 2.15 4.21a4.35 4.35 0 01-2.04-.6v.06c0 2.45 1.64 4.5 3.82 4.96a4.52 4.52 0 01-2.02.08c.57 1.87 2.22 3.23 4.18 3.27A9.05 9.05 0 010 19.54a12.79 12.79 0 006.92 2.1c8.3 0 12.85-7.42 12.85-13.86 0-.21 0-.42-.02-.63A9.54 9.54 0 0023 3z"/>
+      </svg>
+    </a>
+    <!-- Instagram -->
+    <a href="#" aria-label="Instagram" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M7.75 2h8.5A5.76 5.76 0 0122 7.75v8.5A5.76 5.76 0 0116.25 22h-8.5A5.76 5.76 0 012 16.25v-8.5A5.76 5.76 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-3a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/>
+      </svg>
+    </a>
+    <!-- GitHub -->
+    <a href="#" aria-label="GitHub" class="hover:text-indigo-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 0a12 12 0 00-3.79 23.39c.6.1.82-.26.82-.58v-2.16c-3.34.73-4.04-1.64-4.04-1.64-.55-1.41-1.34-1.78-1.34-1.78-1.1-.77.09-.75.09-.75 1.22.09 1.87 1.3 1.87 1.3 1.08 1.91 2.84 1.36 3.54 1.04.11-.8.42-1.35.76-1.66-2.67-.3-5.47-1.36-5.47-6.05 0-1.34.47-2.44 1.25-3.3-.13-.3-.54-1.52.12-3.16 0 0 1-.33 3.3 1.25a11.5 11.5 0 016 0c2.3-1.58 3.3-1.25 3.3-1.25.66 1.64.25 2.86.12 3.16.78.86 1.25 1.96 1.25 3.3 0 4.71-2.81 5.74-5.49 6.04.43.37.81 1.1.81 2.22v3.29c0 .32.22.68.82.57A12 12 0 0012 0z"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+
+    <!-- Services -->
+    <div>
+      <h4 class="font-bold mb-2">Services</h4>
+      <ul class="text-sm space-y-2">
+        <li><a href="#" class="hover:text-indigo-300">Software Development</a></li>
+        <li><a href="#" class="hover:text-indigo-300">CRM Solutions</a></li>
+        <li><a href="#" class="hover:text-indigo-300">HRMS</a></li>
+        <li><a href="#" class="hover:text-indigo-300">API Integration</a></li>
+      </ul>
+    </div>
+
+    <!-- Courses -->
+    <div>
+      <h4 class="font-bold mb-2">Courses</h4>
+      <ul class="text-sm space-y-2">
+        <li><a href="#" class="hover:text-indigo-300">Digital Marketing</a></li>
+        <li><a href="#" class="hover:text-indigo-300">Full Stack Development</a></li>
+        <li><a href="#" class="hover:text-indigo-300">UI/UX Design</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-bold mb-2">Contact</h4>
+      <ul class="text-sm space-y-2">
+        <li><a href="mailto:business@easyian.com" class="hover:text-indigo-300">business@easyian.com</a></li>
+        <li><a href="tel:+919625050463" class="hover:text-indigo-300">+91 9625050463</a></li>
+        <li class="text-gray-400">B block 46, Sector 63<br>Noida, 201301</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-gray-700 py-4 text-center text-xs text-gray-400">
+    © 2025 easyian. All rights reserved.
+  </div>
+</footer>     
+      
+    <script>
+        // Global variables
+        let attachedFiles = [];
+        let formData = {};
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForm();
+            initializeAnimations();
+            initializeScrollEffects();
+            updateBusinessHours();
+            animateStats();
+            initializeFAQ();
+            hideLoadingOverlay();
+        });
+
+        // Hide loading overlay
+        function hideLoadingOverlay() {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hide');
+            }, 1000);
+        }
+
+        // Form initialization and validation
+        function initializeForm() {
+            const form = document.getElementById('contactForm');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            const fileInput = document.getElementById('attachments');
+            const messageInput = document.getElementById('message');
+            
+            // Add real-time validation
+            inputs.forEach(input => {
+                input.addEventListener('blur', () => validateField(input));
+                input.addEventListener('input', () => {
+                    clearErrors(input);
+                    if (input.value.trim()) {
+                        validateField(input);
+                    }
+                });
+            });
+
+            // Character counter for message
+            messageInput.addEventListener('input', updateCharCounter);
+
+            // File upload handling
+            fileInput.addEventListener('change', handleFileUpload);
+
+            // Form submission
+            form.addEventListener('submit', handleFormSubmit);
+
+            // Auto-save form data
+            inputs.forEach(input => {
+                input.addEventListener('input', () => autoSaveForm());
+            });
+
+            // Load saved form data
+            loadSavedFormData();
+        }
+
+        // Enhanced field validation
+        function validateField(field) {
+            const value = field.value.trim();
+            const fieldName = field.name;
+            let isValid = true;
+            let errorMessage = '';
+            let successMessage = '';
+            
+            // Clear previous states
+            field.classList.remove('valid', 'invalid');
+            
+            if (!value && field.required) {
+                isValid = false;
+                errorMessage = `${getFieldDisplayName(fieldName)} is required`;
+            } else if (value) {
+                switch (fieldName) {
+                    case 'name':
+                        if (value.length < 2) {
+                            isValid = false;
+                            errorMessage = 'Name must be at least 2 characters';
+                        } else if (!/^[a-zA-Z\s]+$/.test(value)) {
+                            isValid = false;
+                            errorMessage = 'Name can only contain letters and spaces';
+                        } else {
+                            successMessage = 'Valid name';
+                        }
+                        break;
+                    case 'email':
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(value)) {
+                            isValid = false;
+                            errorMessage = 'Please enter a valid email address';
+                        } else {
+                            successMessage = 'Valid email address';
+                        }
+                        break;
+                    case 'phone':
+                        const phoneRegex = /^[\+]?[(]?[\d\s\-\(\)]{10,}$/;
+                        if (!phoneRegex.test(value)) {
+                            isValid = false;
+                            errorMessage = 'Please enter a valid phone number';
+                        } else {
+                            successMessage = 'Valid phone number';
+                        }
+                        break;
+                    case 'message':
+                        if (value.length < 10) {
+                            isValid = false;
+                            errorMessage = 'Message must be at least 10 characters';
+                        } else if (value.length > 1000) {
+                            isValid = false;
+                            errorMessage = 'Message cannot exceed 1000 characters';
+                        } else {
+                            successMessage = 'Message looks good';
+                        }
+                        break;
+                    case 'subject':
+                        if (!value) {
+                            isValid = false;
+                            errorMessage = 'Please select a subject';
+                        } else {
+                            successMessage = 'Subject selected';
+                        }
+                        break;
+                    case 'privacy':
+                        if (!field.checked) {
+                            isValid = false;
+                            errorMessage = 'You must accept the privacy policy';
+                        }
+                        break;
+                }
+            }
+            
+            // Update UI
+            updateFieldStatus(fieldName, isValid, errorMessage, successMessage);
+            field.classList.add(isValid ? 'valid' : 'invalid');
+            return isValid;
+        }
+
+        function updateFieldStatus(fieldName, isValid, errorMessage, successMessage) {
+            const errorElement = document.getElementById(`${fieldName}Error`);
+            const successElement = document.getElementById(`${fieldName}Success`);
+            
+            if (errorElement) {
+                errorElement.textContent = errorMessage;
+                errorElement.classList.toggle('show', !isValid && errorMessage);
+            }
+            
+            if (successElement) {
+                successElement.textContent = successMessage;
+                successElement.classList.toggle('show', isValid && successMessage);
+            }
+        }
+
+        function clearErrors(field) {
+            const errorElement = document.getElementById(`${field.name}Error`);
+            const successElement = document.getElementById(`${field.name}Success`);
+            
+            if (errorElement) errorElement.classList.remove('show');
+            if (successElement) successElement.classList.remove('show');
+            
+            field.classList.remove('invalid', 'valid');
+        }
+
+        function getFieldDisplayName(fieldName) {
+            const names = {
+                name: 'Full Name',
+                phone: 'Phone Number',
+                email: 'Email Address',
+                subject: 'Subject',
+                message: 'Message',
+                privacy: 'Privacy Policy'
+            };
+            return names[fieldName] || fieldName;
+        }
+
+        // Character counter
+        function updateCharCounter() {
+            const message = document.getElementById('message');
+            const counter = document.getElementById('charCounter');
+            const current = message.value.length;
+            const max = 1000;
+            
+            counter.textContent = `${current}/${max}`;
+            counter.style.color = current > max * 0.9 ? 'var(--primary-color)' : 'var(--text-muted)';
+        }
+
+        // File upload handling
+        function handleFileUpload() {
+            const fileInput = document.getElementById('attachments');
+            const fileList = document.getElementById('fileList');
+            
+            Array.from(fileInput.files).forEach(file => {
+                if (!attachedFiles.find(f => f.name === file.name)) {
+                    attachedFiles.push(file);
+                }
+            });
+            
+            renderFileList();
+        }
+
+        function renderFileList() {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '';
+            
+            attachedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <span><i class="fas fa-file"></i> ${file.name} (${formatFileSize(file.size)})</span>
+                    <button type="button" class="file-remove" onclick="removeFile(${index})" title="Remove file">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            attachedFiles.splice(index, 1);
+            renderFileList();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Form submission
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            let isFormValid = true;
+            
+            // Validate all fields
+            inputs.forEach(input => {
+                if (!validateField(input)) {
+                    isFormValid = false;
+                }
+            });
+            
+            if (!isFormValid) {
+                const firstError = form.querySelector('.invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+                showNotification('Please fix all errors before submitting', 'error');
+                return;
+            }
+            
+            // Show loading state
+            setButtonLoading(submitBtn, true);
+            
+            try {
+                // Simulate form submission
+                await simulateFormSubmission();
+                
+                // Success
+                showNotification('Thank you! Your message has been sent successfully. We\'ll get back to you within 24 hours.', 'success');
+                resetForm();
+                
+            } catch (error) {
+                showNotification('Sorry, there was an error sending your message. Please try again.', 'error');
+            } finally {
+                setButtonLoading(submitBtn, false);
+            }
+        }
+
+        function setButtonLoading(button, loading) {
+            if (loading) {
+                button.disabled = true;
+                button.innerHTML = `
+                    <div class="btn-loading">
+                        <div class="btn-spinner"></div>
+                        <span>SENDING...</span>
+                    </div>
+                `;
+            } else {
+                button.disabled = false;
+                button.innerHTML = '<span class="btn-text">SEND MESSAGE</span>';
+            }
+        }
+
+        async function simulateFormSubmission() {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // Simulate 95% success rate
+                    if (Math.random() > 0.05) {
+                        resolve();
+                    } else {
+                        reject(new Error('Submission failed'));
+                    }
+                }, 2000);
+            });
+        }
+
+        function resetForm() {
+            const form = document.getElementById('contactForm');
+            form.reset();
+            attachedFiles = [];
+            renderFileList();
+            updateCharCounter();
+            
+            // Clear all validation states
+            const inputs = form.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.classList.remove('valid', 'invalid');
+                clearErrors(input);
+            });
+            
+            clearSavedFormData();
+        }
+
+        // Auto-save functionality
+        function autoSaveForm() {
+            const form = document.getElementById('contactForm');
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            localStorage.setItem('contactFormData', JSON.stringify(data));
+        }
+
+        function loadSavedFormData() {
+            const savedData = localStorage.getItem('contactFormData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                Object.keys(data).forEach(key => {
+                    const field = document.getElementById(key);
+                    if (field && field.type !== 'file') {
+                        field.value = data[key];
+                        if (field.type === 'checkbox') {
+                            field.checked = data[key] === 'on';
+                        }
+                    }
+                });
+                updateCharCounter();
+            }
+        }
+
+        function clearSavedFormData() {
+            localStorage.removeItem('contactFormData');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; margin-left: 10px; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Copy to clipboard functionality
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(`Copied "${text}" to clipboard`, 'success');
+            }).catch(() => {
+                showNotification('Failed to copy to clipboard', 'error');
+            });
+        }
+
+        // Scroll effects
+        function initializeScrollEffects() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const backToTop = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                // Update progress bar
+                const scrolled = (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                scrollProgress.style.width = scrolled + '%';
+                
+                // Show/hide back to top button
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+            });
+            
+            // Back to top functionality
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Business hours status
+        function updateBusinessHours() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
+            const hour = now.getHours();
+            
+            const weekdayStatus = document.getElementById('weekdayStatus');
+            const saturdayStatus = document.getElementById('saturdayStatus');
+            const sundayStatus = document.getElementById('sundayStatus');
+            
+            // Reset all
+            [weekdayStatus, saturdayStatus, sundayStatus].forEach(status => {
+                status.classList.remove('open', 'closed');
+            });
+            
+            // Check current status
+            if (day >= 1 && day <= 5) { // Monday-Friday
+                if (hour >= 9 && hour < 20) {
+                    weekdayStatus.textContent = 'OPEN NOW';
+                    weekdayStatus.classList.add('open');
+                } else {
+                    weekdayStatus.textContent = 'CLOSED';
+                    weekdayStatus.classList.add('closed');
+                }
+            } else if (day === 6) { // Saturday
+                if (hour >= 9 && hour < 16) {
+                    saturdayStatus.textContent = 'OPEN NOW';
+                    saturdayStatus.classList.add('open');
+                } else {
+                    saturdayStatus.textContent = 'CLOSED';
+                    saturdayStatus.classList.add('closed');
+                }
+            } else { // Sunday
+                if (hour >= 9 && hour < 15) {
+                    sundayStatus.textContent = 'OPEN NOW';
+                    sundayStatus.classList.add('open');
+                } else {
+                    sundayStatus.textContent = 'CLOSED';
+                    sundayStatus.classList.add('closed');
+                }
+            }
+            
+            // Highlight current day
+            const allHoursItems = document.querySelectorAll('.hours-item');
+            allHoursItems.forEach(item => item.classList.remove('today'));
+            
+            if (day >= 1 && day <= 5) {
+                allHoursItems[0].classList.add('today');
+            } else if (day === 6) {
+                allHoursItems[1].classList.add('today');
+            } else {
+                allHoursItems[2].classList.add('today');
+            }
+        }
+
+        // Animate statistics
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.dataset.target);
+                        animateNumber(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            statNumbers.forEach(stat => observer.observe(stat));
+        }
+
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // FAQ functionality
+        function initializeFAQ() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all FAQ items
+                    faqItems.forEach(faq => {
+                        faq.classList.remove('active');
+                        faq.querySelector('.faq-answer').classList.remove('open');
+                    });
+                    
+                    // Open clicked item if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.classList.add('open');
+                    }
+                });
+            });
+        }
+
+        // Animation initialization
+        function initializeAnimations() {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.card, .stat-item, .testimonial-card, .faq-item').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Google Maps functions
+        function initMap() {
+            const location = { lat: 42.0354, lng: -88.2826 };
+            
+            const mapOptions = {
+                zoom: 15,
+                center: location,
+                mapTypeControl: true,
+                streetViewControl: true,
+                fullscreenControl: true,
+                styles: [
+                    {
+                        "featureType": "all",
+                        "elementType": "geometry.fill",
+                        "stylers": [{"weight": "2.00"}]
+                    },
+                    {
+                        "featureType": "all",
+                        "elementType": "geometry.stroke",
+                        "stylers": [{"color": "#9c9c9c"}]
+                    },
+                    {
+                        "featureType": "landscape",
+                        "elementType": "all",
+                        "stylers": [{"color": "#f2f2f2"}]
+                    },
+                    {
+                        "featureType": "poi",
+                        "elementType": "all",
+                        "stylers": [{"visibility": "simplified"}]
+                    },
+                    {
+                        "featureType": "road",
+                        "elementType": "all",
+                        "stylers": [{"saturation": -100}, {"lightness": 45}]
+                    },
+                    {
+                        "featureType": "water",
+                        "elementType": "all",
+                        "stylers": [{"color": "#46bcec"}, {"visibility": "on"}]
+                    }
+                ]
+            };
+            
+            const map = new google.maps.Map(document.getElementById('map'), mapOptions);
+            
+            // Custom marker
+            const marker = new google.maps.Marker({
+                position: location,
+                map: map,
+                title: 'Easyian Outsourcing Pvt. Ltd  Noida, Uttar Pradesh,India',
+                animation: google.maps.Animation.DROP,
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 10,
+                    fillColor: '#D92B2B',
+                    fillOpacity: 1,
+                    strokeColor: '#ffffff',
+                    strokeWeight: 3
+                }
+            });
+            
+            // Info window
+            const infoWindow = new google.maps.InfoWindow({
+                content: `
+                    <div style="padding: 15px; font-family: 'Inter', sans-serif; max-width: 250px;">
+                        <h3 style="margin: 0 0 10px 0; color: #333; font-size: 18px;">Our Office</h3>
+                        <p style="margin: 0 0 10px 0; color: #666; font-size: 14px; line-height: 1.5;">
+                            <strong>Easyian Outsourcing Pvt. Ltd</strong><br>
+                            Noida, Uttar Pradesh<br>
+                            India
+                        </p>
+                        <div style="margin: 10px 0; padding: 10px 0; border-top: 1px solid #eee;">
+                            <small style="color: #999;">
+                                <i class="fas fa-phone"></i> 9625050463<br>
+                                <i class="fas fa-envelope"></i> business@easyian.com
+                            </small>
+                        </div>
+                        <button onclick="openDirections()" style="background: #D92B2B; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                            Get Directions
+                        </button>
+                    </div>
+                `
+            });
+            
+            marker.addListener('click', () => {
+                infoWindow.open(map, marker);
+            });
+            
+            // Open info window by default
+            setTimeout(() => {
+                infoWindow.open(map, marker);
+            }, 1000);
+        }
+
+       
+        // Error handling for Google Maps
+        window.gm_authFailure = function() {
+            const mapContainer = document.getElementById('map');
+            mapContainer.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: linear-gradient(135deg, #f5f5f5, #e8e8e8); color: #666; font-family: 'Inter', sans-serif; text-align: center; padding: 40px;">
+                    <div>
+                        <i class="fas fa-map-marker-alt" style="font-size: 64px; color: #D92B2B; margin-bottom: 20px; display: block;"></i>
+                        <h3 style="margin: 0 0 10px 0; font-size: 1.5rem;">Our Location</h3>
+                        <p style="margin: 0 0 15px 0; font-size: 1.1rem; font-weight: 600;">Easyian Outsourcing Pvt. Ltd</p>
+                        <p style="margin: 0 0 20px 0;">Noida, Uttar Pradesh</p>
+                        <button onclick="openDirections()" class="directions-btn">
+                            <i class="fas fa-route"></i> Get Directions
+                        </button>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Escape key to close notifications
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.notification').forEach(notif => notif.remove());
+            }
+            
+            // Ctrl/Cmd + Enter to submit form
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const form = document.getElementById('contactForm');
+                if (form) {
+                    form.dispatchEvent(new Event('submit'));
+                }
+            }
+        });
+
+        // Update hours every minute
+        setInterval(updateBusinessHours, 60000);
+
+
+
+function openDirections() {
+    window.open("https://www.google.com/maps/dir/?api=1&destination=Easyian+Outsourcing+Pvt.+Ltd+Noida", "_blank");
+}
+
+
+    </script>
+    <script>
+function openDirections() {
+    window.open("https://www.google.com/maps/dir/?api=1&destination=Easyian+Outsourcing+Pvt.+Ltd,+Noida", "_blank");
+}
+</script>
+</body>
+</html>
